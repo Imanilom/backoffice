@@ -8,6 +8,29 @@ const api = axios.create({
     },
 });
 
+// Request interceptor — otomatis sisipkan token dari Redux Persist (localStorage)
+api.interceptors.request.use(
+    (config) => {
+        try {
+            const persistedState = localStorage.getItem('persist:root');
+            if (persistedState) {
+                const rootState = JSON.parse(persistedState);
+                if (rootState?.user) {
+                    const userState = JSON.parse(rootState.user);
+                    const token = userState?.currentUser?.token;
+                    if (token && !config.headers.Authorization) {
+                        config.headers.Authorization = `Bearer ${token}`;
+                    }
+                }
+            }
+        } catch (e) {
+            // Gagal baca localStorage, skip — header manual tetap jalan
+        }
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
+
 // Response interceptor for consistent error handling
 api.interceptors.response.use(
     (response) => response,

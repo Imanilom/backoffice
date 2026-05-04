@@ -15,48 +15,49 @@ const CardItem = ({ title, icon, percentage, amount, isPositive, value, route })
     return (
         <Link
             to={route}
-            className="group relative w-full bg-white/60 backdrop-blur-md border border-white/80 rounded-xl p-4 shadow-sm border-gray-100 hover:shadow-md hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden"
+            className="group relative w-full bg-white rounded-2xl p-5 shadow-[0_4px_20px_rgb(0,0,0,0.02)] border border-slate-200/80 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col"
         >
-            {/* Inner Glow Border */}
-            <div className="absolute inset-0 border border-white/20 rounded-xl pointer-events-none"></div>
-
-            <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity duration-500">
-                <div className="transform scale-[2] rotate-12 text-green-900">{icon}</div>
+            {/* Background Decorative Icon */}
+            <div className="absolute -bottom-4 -right-4 p-4 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity duration-500 pointer-events-none">
+                <div className="transform scale-[4] rotate-12 text-[#005429]">{icon}</div>
             </div>
 
-            <div className="relative z-10 flex flex-col space-y-4">
-                <div className="flex items-center justify-between">
+            <div className="relative z-10 flex flex-col h-full space-y-5">
+                <div className="flex items-start justify-between">
                     {/* Icon Section */}
-                    <div className="w-10 h-10 flex items-center justify-center rounded-lg bg-gradient-to-br from-[#005429] to-[#00753a] text-white shadow-md group-hover:rotate-3 transition-all duration-300">
+                    <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-slate-50 border border-slate-100 text-[#005429] shadow-sm group-hover:bg-[#005429] group-hover:text-white transition-all duration-300">
                         {icon}
                     </div>
 
                     {/* Percentage Pill */}
-                    <div className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold tracking-tight ${isPositive ? "bg-emerald-50 text-emerald-600" : "bg-rose-50 text-rose-600"}`}>
-                        {isPositive ? <FaArrowUp size={8} /> : <FaArrowDown size={8} />}
+                    <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-tight shadow-sm border ${isPositive ? "bg-emerald-50 text-emerald-700 border-emerald-100" : "bg-rose-50 text-rose-700 border-rose-100"}`}>
+                        {isPositive ? <FaArrowUp size={9} /> : <FaArrowDown size={9} />}
                         {percentage}%
                     </div>
                 </div>
 
-                <div className="space-y-0.5">
-                    <span className="text-[10px] text-gray-400 font-bold uppercase tracking-widest mb-0.5 block">{title}</span>
-                    <h2 className="text-xl font-black text-gray-800 tracking-tight group-hover:text-[#005429] transition-colors leading-tight">
+                <div className="space-y-1">
+                    <span className="text-[11px] text-slate-400 font-bold uppercase tracking-widest mb-1 block">{title}</span>
+                    <h2 className="text-2xl font-black text-slate-800 tracking-tight group-hover:text-[#005429] transition-colors leading-none font-['Outfit',sans-serif]">
                         {value}
                     </h2>
                 </div>
 
-                {/* Subtitle with better context */}
-                <div className="pt-3 border-t border-gray-100/50 flex flex-col">
-                    <span className="text-[9px] text-gray-400 font-bold uppercase tracking-tight mb-0.5">Perbandingan Hari Ini</span>
-                    <span className={`text-[11px] font-bold ${isPositive ? "text-emerald-600" : "text-rose-600"}`}>
-                        {isPositive ? "+" : ""}{title === "Transaksi" ? amount : formatRupiah(amount)}
-                        <span className="text-gray-400 font-medium ml-1">vs Kemarin</span>
+                {/* Subtitle with context */}
+                <div className="pt-4 mt-auto border-t border-slate-100/80 flex flex-col">
+                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-1">Perbandingan Hari Ini</span>
+                    <span className={`text-xs font-bold flex items-center gap-1.5 ${isPositive ? "text-emerald-600" : "text-rose-600"}`}>
+                        <span className="flex items-center justify-center w-4 h-4 rounded-full bg-white shadow-sm border border-slate-100">
+                           {isPositive ? "+" : "-"}
+                        </span>
+                        {title === "Transaksi" ? amount : formatRupiah(amount)}
+                        <span className="text-slate-400 font-medium text-[10px] uppercase tracking-wider ml-auto">vs Kemarin</span>
                     </span>
                 </div>
             </div>
 
             {/* Subtle Shine Effect on Hover */}
-            <div className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-700 ease-in-out pointer-events-none"></div>
+            <div className="absolute inset-0 w-1/2 h-full bg-gradient-to-r from-transparent via-white/40 to-transparent -skew-x-12 -translate-x-[150%] group-hover:translate-x-[250%] transition-transform duration-1000 ease-in-out pointer-events-none"></div>
         </Link>
     );
 };

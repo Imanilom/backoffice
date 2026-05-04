@@ -128,11 +128,11 @@ export default function MenuTable({
 
     return (
         <>
-            <div className="space-y-6">
+            <div className="space-y-6 font-['Inter',sans-serif]">
                 {/* Control Panel */}
-                <div className="bg-white/40 backdrop-blur-md rounded-2xl border border-white/50 p-4 shadow-lg">
+                <div className="relative z-[50] bg-white/80 backdrop-blur-xl border border-slate-200/60 p-4 sm:p-5 rounded-2xl shadow-sm">
                     {location.pathname === '/admin/menu' && (
-                        <div className="mb-4 border-b border-black/5 pb-4">
+                        <div className="mb-5 border-b border-slate-200/60 pb-5">
                             <CategoryTabs
                                 categoryOptions={categoryOptions}
                                 selectedCategory={selectedCategory}
@@ -141,13 +141,13 @@ export default function MenuTable({
                         </div>
                     )}
 
-                    <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div className="flex flex-col xl:flex-row items-center justify-between gap-4">
                         {/* Search */}
-                        <div className="relative flex-1 w-full md:max-w-md group transition-all duration-300 focus-within:ring-2 ring-[#005429]/30 rounded-xl">
-                            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <div className="relative flex-1 w-full xl:max-w-md group transition-all duration-300 focus-within:ring-2 ring-[#005429]/20 rounded-xl">
+                            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
-                                    className="h-5 w-5 text-gray-400 group-focus-within:text-[#005429] transition-colors"
+                                    className="h-5 w-5 text-slate-400 group-focus-within:text-[#005429] transition-colors"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -165,7 +165,7 @@ export default function MenuTable({
                                 placeholder="Cari menu, SKU, atau barcode..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="block w-full pl-10 pr-3 py-3 border border-gray-200 rounded-xl leading-5 bg-white/50 text-gray-900 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#005429] transition-all duration-300 sm:text-sm"
+                                className="block w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#005429] transition-all shadow-sm hover:bg-white"
                             />
                         </div>
 
@@ -209,32 +209,32 @@ export default function MenuTable({
                     </div>
 
                     {/* Filter Resep */}
-                    <div className="mt-4 flex items-center gap-3 pt-3 border-t border-black/5">
-                        <span className="text-[#005429] font-bold text-xs uppercase tracking-wider">Filter Resep:</span>
-                        <div className="flex gap-2">
+                    <div className="mt-5 flex items-center gap-3 pt-4 border-t border-slate-200/60">
+                        <span className="text-slate-400 font-bold text-[10px] uppercase tracking-widest hidden sm:block">Filter Resep:</span>
+                        <div className="flex gap-2 bg-slate-50 border border-slate-200 rounded-xl p-1 shadow-sm h-[42px] overflow-x-auto w-full sm:w-auto">
                             <button
                                 onClick={() => setRecipeFilter('all')}
-                                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-300 ${recipeFilter === 'all'
-                                    ? 'bg-[#005429] text-white shadow-md'
-                                    : 'bg-white/50 text-gray-500 hover:bg-gray-100 hover:text-[#005429]'
+                                className={`px-4 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${recipeFilter === 'all'
+                                    ? 'bg-[#005429] text-white shadow-sm'
+                                    : 'text-slate-500 hover:bg-white'
                                     }`}
                             >
                                 Semua
                             </button>
                             <button
                                 onClick={() => setRecipeFilter('hasRecipe')}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-300 ${recipeFilter === 'hasRecipe'
-                                    ? 'bg-green-600 text-white shadow-md'
-                                    : 'bg-white/50 text-green-600 hover:bg-green-50'
+                                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${recipeFilter === 'hasRecipe'
+                                    ? 'bg-green-600 text-white shadow-sm'
+                                    : 'text-slate-500 hover:bg-white'
                                     }`}
                             >
                                 <FaReceipt /> Ada Resep
                             </button>
                             <button
                                 onClick={() => setRecipeFilter('noRecipe')}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-300 ${recipeFilter === 'noRecipe'
-                                    ? 'bg-orange-500 text-white shadow-md'
-                                    : 'bg-white/50 text-orange-500 hover:bg-orange-50'
+                                className={`flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${recipeFilter === 'noRecipe'
+                                    ? 'bg-orange-500 text-white shadow-sm'
+                                    : 'text-slate-500 hover:bg-white'
                                     }`}
                             >
                                 <FaReceipt /> Tanpa Resep
@@ -244,10 +244,10 @@ export default function MenuTable({
                 </div>
 
                 {/* Menu Table */}
-                <div className="bg-white/40 backdrop-blur-md rounded-2xl border border-white/50 shadow-xl overflow-hidden">
+                <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden mt-6">
                     <div className="overflow-x-auto">
                         <table className="w-full text-sm text-left">
-                            <thead className="bg-[#005429]/5 text-[#005429] font-semibold uppercase text-xs tracking-wider border-b border-[#005429]/10">
+                            <thead className="bg-slate-50/50 text-slate-500 font-bold uppercase text-[11px] tracking-wider border-b border-slate-200/80">
                                 <tr>
                                     <th className="p-4 w-10 text-center">
                                         <input
@@ -279,15 +279,15 @@ export default function MenuTable({
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-100">
+                            <tbody className="divide-y divide-slate-100">
                                 {currentItems.length > 0 ? (
                                     currentItems.map((item) => (
-                                        <tr key={item.id} className="hover:bg-white/60 transition-colors group">
+                                        <tr key={item.id} className="hover:bg-slate-50/50 transition-colors group">
                                             {/* Checkbox */}
                                             <td className="p-4 text-center">
                                                 <input
                                                     type="checkbox"
-                                                    className="w-4 h-4 text-[#005429] border-gray-300 rounded focus:ring-[#005429] accent-[#005429] cursor-pointer"
+                                                    className="w-4 h-4 text-[#005429] border-slate-300 rounded focus:ring-[#005429] accent-[#005429] cursor-pointer"
                                                     checked={checkedItems.includes(item.id)}
                                                     onChange={(e) => {
                                                         const isChecked = e.target.checked;
@@ -305,7 +305,7 @@ export default function MenuTable({
                                             {/* Image + Name */}
                                             <td className="p-4">
                                                 <div className="flex items-center gap-4">
-                                                    <div className="relative w-12 h-12 rounded-xl group-hover:scale-105 transition-transform duration-300 shadow-sm overflow-hidden border border-gray-100">
+                                                    <div className="relative w-12 h-12 rounded-xl group-hover:scale-105 transition-transform duration-300 shadow-sm overflow-hidden border border-slate-100">
                                                         <img
                                                             src={item.imageUrl}
                                                             alt={item.name}
@@ -313,15 +313,15 @@ export default function MenuTable({
                                                         />
                                                     </div>
                                                     <div>
-                                                        <p className="font-bold text-gray-800 text-sm group-hover:text-[#005429] transition-colors">{item.name}</p>
-                                                        <p className="text-[10px] text-gray-400 font-mono tracking-wide">ID: {item.id}</p>
+                                                        <p className="font-bold text-slate-800 text-sm group-hover:text-[#005429] transition-colors">{item.name}</p>
+                                                        <p className="text-[10px] text-slate-400 font-mono tracking-wide mt-0.5">ID: {item.id}</p>
                                                     </div>
                                                 </div>
                                             </td>
 
                                             {/* Category */}
                                             <td className="p-4">
-                                                <span className="text-gray-600 font-medium text-xs bg-gray-50 px-2 py-1 rounded-md border border-gray-100 inline-block">
+                                                <span className="text-slate-600 font-bold text-xs bg-slate-50 px-2.5 py-1 rounded-md border border-slate-200 inline-block">
                                                     {Array.isArray(item.category)
                                                         ? item.category.map((category) => category.name).join(", ")
                                                         : item.category?.name || "-"}
@@ -360,7 +360,7 @@ export default function MenuTable({
 
                                             {/* Price */}
                                             <td className="p-4 text-right">
-                                                <span className="font-bold text-gray-700">
+                                                <span className="font-black text-slate-800 text-base tracking-tight">
                                                     {formatCurrency(item.originalPrice)}
                                                 </span>
                                             </td>
@@ -421,14 +421,14 @@ export default function MenuTable({
                                 ) : (
                                     <tr>
                                         <td colSpan={7} className="p-12 text-center">
-                                            <div className="flex flex-col items-center justify-center text-gray-400">
-                                                <div className="bg-gray-50 p-4 rounded-full mb-3">
-                                                    <svg className="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <div className="flex flex-col items-center justify-center text-slate-400">
+                                                <div className="bg-slate-50 p-4 rounded-full mb-3 border border-slate-100">
+                                                    <svg className="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                     </svg>
                                                 </div>
-                                                <h3 className="text-lg font-medium text-gray-600">Tidak ada menu ditemukan</h3>
-                                                <p className="text-sm mt-1">Coba sesuaikan filter pencarianmu</p>
+                                                <h3 className="text-lg font-bold text-slate-600 font-['Outfit',sans-serif]">Tidak ada menu ditemukan</h3>
+                                                <p className="text-sm mt-1 text-slate-500 font-medium">Coba sesuaikan filter pencarianmu</p>
                                             </div>
                                         </td>
                                     </tr>
@@ -437,7 +437,7 @@ export default function MenuTable({
                         </table>
                     </div>
                     {/* Pagination */}
-                    <div className="p-4 border-t border-gray-100 bg-white/30">
+                    <div className="p-4 border-t border-slate-200/80 bg-slate-50/30">
                         <Paginated
                             currentPage={currentPage}
                             setCurrentPage={setCurrentPage}

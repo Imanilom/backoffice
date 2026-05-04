@@ -153,7 +153,7 @@ const Sidebar = ({ isSidebarOpen }) => {
 
   return (
     <aside
-      className={`h-screen fixed top-0 left-0 z-50 flex flex-col transition-all duration-300 glass-sidebar border-r border-white/20 bg-white/60 backdrop-blur-xl
+      className={`h-screen fixed top-0 left-0 z-50 flex flex-col transition-all duration-300 glass-sidebar
         ${isSidebarOpen ? "w-56 translate-x-0" : "w-56 -translate-x-full lg:translate-x-0 lg:w-0"}
       `}
     >
@@ -161,11 +161,11 @@ const Sidebar = ({ isSidebarOpen }) => {
       <div className="absolute top-0 left-0 w-full h-32 bg-primary/5 blur-3xl pointer-events-none" />
 
       {/* Logo */}
-      <div className="relative px-4 pt-4 pb-3 shrink-0 flex justify-center border-b border-gray-100/50 mx-2 mb-2">
+      <div className="relative px-4 pt-6 pb-5 shrink-0 flex justify-center border-b border-slate-200/60 mx-4 mb-4">
         <img
           src="/images/baraja.png"
           alt="Baraja Coffee"
-          className="h-10 w-auto object-contain drop-shadow-sm"
+          className="h-12 w-auto object-contain drop-shadow-sm transition-transform duration-300 hover:scale-105"
         />
       </div>
 
@@ -175,7 +175,7 @@ const Sidebar = ({ isSidebarOpen }) => {
           {menus.map((section, idx) => (
             <div key={idx} className="space-y-1">
               {/* Section Title */}
-              <h3 className="text-[9px] font-bold text-gray-400 uppercase tracking-widest px-2 pb-1 opacity-70">{section.section}</h3>
+              <h3 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 pb-2 pt-2">{section.section}</h3>
 
               {/* Items */}
               <ul className="space-y-0.5">
@@ -195,14 +195,14 @@ const Sidebar = ({ isSidebarOpen }) => {
                           <button
                             type="button"
                             onClick={() => toggleMenu(item.name)}
-                            className={`w-full flex items-center justify-between py-1.5 px-2.5 rounded-lg text-xs font-medium transition-all duration-200 group
+                            className={`w-full flex items-center justify-between py-2 px-3 rounded-xl text-[13px] font-medium transition-all duration-200 group
                             ${isActive
-                                ? "bg-primary/10 text-primary shadow-sm backdrop-blur-sm"
-                                : "text-gray-600 hover:bg-primary/5 hover:text-primary hover:translate-x-1"
+                                ? "bg-[#005429]/5 text-[#005429] font-bold shadow-sm border border-[#005429]/10"
+                                : "text-slate-600 hover:bg-slate-100/80 hover:text-[#005429] hover:translate-x-1 border border-transparent"
                               }`}
                           >
-                            <div className="flex items-center gap-2">
-                              <span className={`${isActive ? "text-primary" : "text-gray-400 group-hover:text-primary"}`}>
+                            <div className="flex items-center gap-2.5">
+                              <span className={`${isActive ? "text-[#005429]" : "text-slate-400 group-hover:text-[#005429]"}`}>
                                 {renderLucideIcon(item.icon)}
                               </span>
                               <div className="flex items-center gap-1.5">
@@ -220,24 +220,24 @@ const Sidebar = ({ isSidebarOpen }) => {
                               </div>
                             </div>
                             {isSubMenuOpen
-                              ? <LucideIcons.ChevronDown className={`w-4 h-4 ${isActive ? 'text-primary/80' : 'text-gray-400'}`} />
-                              : <LucideIcons.ChevronLeft className={`w-4 h-4 ${isActive ? 'text-primary/80' : 'text-gray-400'}`} />
+                              ? <LucideIcons.ChevronDown className={`w-4 h-4 ${isActive ? 'text-[#005429]/80' : 'text-slate-400'}`} />
+                              : <LucideIcons.ChevronLeft className={`w-4 h-4 ${isActive ? 'text-[#005429]/80' : 'text-slate-400'}`} />
                             }
                           </button>
 
                           {/* Submenu */}
                           <div className={`overflow-hidden transition-all duration-300 ease-in-out ${isSubMenuOpen ? 'max-h-96 opacity-100 mt-1' : 'max-h-0 opacity-0'}`}>
-                            <ul className="ml-4 pl-3 border-l border-primary/10 space-y-1">
+                            <ul className="ml-5 pl-3 border-l-2 border-slate-100 space-y-1 mt-1">
                               {item.subMenu.map((subItem, subIndex) => {
                                 const isSubActive = isExactMatch(subItem.path);
                                 return (
                                   <li key={subIndex}>
                                     <Link
                                       to={subItem.path}
-                                      className={`block py-1 px-3 rounded-md text-xs transition-all duration-200
+                                      className={`block py-1.5 px-3 rounded-lg text-xs transition-all duration-200 font-medium
                                       ${isSubActive
-                                          ? "bg-primary/10 text-primary font-semibold shadow-sm"
-                                          : "text-gray-500 hover:bg-primary/5 hover:text-primary"
+                                          ? "bg-[#005429]/5 text-[#005429] font-bold shadow-sm"
+                                          : "text-slate-500 hover:bg-slate-50 hover:text-[#005429]"
                                         }`}
                                     >
                                       {subItem.name}
@@ -252,15 +252,15 @@ const Sidebar = ({ isSidebarOpen }) => {
                         // Normal menu
                         <Link
                           to={item.path}
-                          className={`block py-1.5 px-2.5 rounded-lg transition-all duration-200 font-medium group
+                          className={`block py-2 px-3 rounded-xl transition-all duration-200 font-medium group text-[13px]
                           ${isActive
-                              ? "bg-primary/10 text-primary shadow-sm backdrop-blur-sm"
-                              : "text-gray-600 hover:bg-primary/5 hover:text-primary hover:translate-x-1"
+                              ? "bg-[#005429]/5 text-[#005429] font-bold shadow-sm border border-[#005429]/10"
+                              : "text-slate-600 hover:bg-slate-100/80 hover:text-[#005429] hover:translate-x-1 border border-transparent"
                             }`}
                         >
                           <div className="flex items-center gap-2 justify-between">
-                            <div className="flex items-center gap-2">
-                              <span className={`${isActive ? "text-primary" : "text-gray-400 group-hover:text-primary"}`}>
+                            <div className="flex items-center gap-2.5">
+                              <span className={`${isActive ? "text-[#005429]" : "text-slate-400 group-hover:text-[#005429]"}`}>
                                 {renderLucideIcon(item.icon)}
                               </span>
                               <span className="text-xs tracking-wide font-medium">{item.name}</span>

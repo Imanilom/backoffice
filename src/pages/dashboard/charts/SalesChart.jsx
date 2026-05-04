@@ -27,16 +27,16 @@ const CustomTooltip = ({ active, payload, label }) => {
 export default function SalesChart({ data }) {
     return (
         <div className="w-full">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 mb-8">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-3 mb-8">
                 <div>
-                    <h3 className="font-black text-2xl text-gray-800 tracking-tighter">Grafik Penjualan</h3>
-                    <p className="text-xs text-gray-400 font-medium tracking-tight">Pergerakan transaksi tunai & non-tunai hari ini</p>
+                    <h3 className="font-black text-xl lg:text-2xl text-slate-800 tracking-tight font-['Outfit',sans-serif]">Tren Penjualan Per Jam</h3>
+                    <p className="text-xs text-slate-500 font-medium tracking-tight mt-1">Pergerakan transaksi tunai & non-tunai hari ini</p>
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 bg-[#005429] rounded-full"></div>
-                        <span className="text-[10px] font-black text-gray-500 uppercase">Subtotal</span>
+                    <div className="flex items-center gap-2 px-3 py-1.5 bg-[#005429]/5 border border-[#005429]/10 rounded-full">
+                        <div className="w-2.5 h-2.5 bg-[#005429] rounded-full"></div>
+                        <span className="text-[10px] font-bold text-[#005429] uppercase tracking-widest">Subtotal</span>
                     </div>
                 </div>
             </div>

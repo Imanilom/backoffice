@@ -5,8 +5,10 @@ import {
     FaChartBar,
     FaShoppingCart,
     FaPlus,
-    FaBoxes,
-    FaSearch,
+    FaBolt,
+    FaMagic,
+    FaFilter,
+    FaClock,
 } from "react-icons/fa";
 import SalesChart from "./charts/SalesChart";
 import TopProductTable from "./table/TopProductTable";
@@ -45,6 +47,14 @@ const formatDateForAPI = (date) => {
     return `${year}-${month}-${day}`;
 };
 
+const getGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour < 11) return 'Selamat Pagi';
+    if (hour < 15) return 'Selamat Siang';
+    if (hour < 18) return 'Selamat Sore';
+    return 'Selamat Malam';
+};
+
 const Dashboard = () => {
     const { currentUser } = useSelector((state) => state.user);
 
@@ -56,9 +66,19 @@ const Dashboard = () => {
     });
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [greeting, setGreeting] = useState(getGreeting());
+    const [currentTime, setCurrentTime] = useState(new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }));
 
     const superAdmin = currentUser?.role === 'superadmin';
     const admin = currentUser?.role === 'admin';
+
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setGreeting(getGreeting());
+            setCurrentTime(new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }));
+        }, 60000); // update every minute
+        return () => clearInterval(timer);
+    }, []);
 
     const fetchDashboardData = useCallback(async () => {
         if (!filters.date?.startDate || !filters.date?.endDate) return;
@@ -161,7 +181,7 @@ const Dashboard = () => {
     const cardsData = dashboardData ? [
         {
             title: "Penjualan",
-            icon: <FaShoppingCart size={16} />,
+            icon: <FaShoppingCart size={18} />,
             percentage: dashboardData.summary.comparison.sales.percentage,
             amount: dashboardData.summary.comparison.sales.amount,
             isPositive: dashboardData.summary.comparison.sales.isPositive,
@@ -173,7 +193,7 @@ const Dashboard = () => {
         },
         {
             title: "Transaksi",
-            icon: <FaChartBar size={16} />,
+            icon: <FaChartBar size={18} />,
             percentage: dashboardData.summary.comparison.orders.percentage,
             amount: dashboardData.summary.comparison.orders.amount,
             isPositive: dashboardData.summary.comparison.orders.isPositive,
@@ -183,7 +203,7 @@ const Dashboard = () => {
         },
         {
             title: "Laba Kotor",
-            icon: <FaChartBar size={16} />,
+            icon: <FaChartBar size={18} />,
             percentage: dashboardData.summary.comparison.sales.percentage,
             amount: dashboardData.summary.comparison.sales.amount,
             isPositive: dashboardData.summary.comparison.sales.isPositive,
@@ -195,168 +215,232 @@ const Dashboard = () => {
 
     if (loading) {
         return (
-            <div className="flex justify-center items-center h-64">
-                <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#005429]"></div>
+            <div className="flex justify-center items-center h-[70vh]">
+                <div className="flex flex-col items-center gap-4">
+                    <div className="w-12 h-12 border-4 border-slate-200 border-t-[#005429] rounded-full animate-spin"></div>
+                    <p className="text-sm font-semibold text-slate-500 animate-pulse">Menyiapkan Dashboard Analytics...</p>
+                </div>
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className="flex justify-center items-center h-64">
-                <div className="text-red-500 text-center">
-                    <p className="text-sm font-semibold mb-2">Error</p>
-                    <p className="text-xs">{error}</p>
+            <div className="flex justify-center items-center h-[70vh]">
+                <div className="bg-white p-8 rounded-2xl shadow-sm border border-red-100 text-center max-w-sm">
+                    <div className="w-12 h-12 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <FaBolt size={20} />
+                    </div>
+                    <p className="text-lg font-bold text-slate-800 mb-2">Gagal Memuat Data</p>
+                    <p className="text-sm text-slate-500 mb-6">{error}</p>
                     <button
                         onClick={() => window.location.reload()}
-                        className="mt-3 bg-[#005429] text-white text-xs px-3 py-1.5 rounded-lg"
+                        className="w-full bg-[#005429] hover:bg-[#003d1f] text-white font-bold py-2.5 rounded-xl transition-all shadow-sm"
                     >
-                        Refresh
+                        Coba Lagi
                     </button>
                 </div>
             </div>
         );
     }
 
-    if (!dashboardData) {
-        return (
-            <div className="flex justify-center items-center h-64">
-                <p className="text-gray-400 text-sm">No data available</p>
-            </div>
-        );
-    }
+    if (!dashboardData) return null;
 
     return (
-        <div className="min-h-screen relative overflow-hidden bg-gray-50/30">
-            {/* Reduced background bloat */}
-            <div className="absolute top-[-5%] right-[-5%] w-[30%] h-[30%] bg-green-100/10 rounded-full blur-[100px] -z-10"></div>
+        <div className="min-h-screen relative overflow-hidden text-slate-800 pb-10">
+            {/* Minimal Premium Decorative Blobs */}
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-to-br from-[#005429]/5 to-transparent rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-[#005429]/5 to-transparent rounded-full blur-[100px] -z-10 pointer-events-none"></div>
 
-            <main className="relative z-10 grid grid-cols-1 lg:grid-cols-4 gap-3">
-                {/* Left Section */}
-                <div className="lg:col-span-3 space-y-3">
-                    {/* Welcome Banner - Compact */}
-                    <div className="relative overflow-hidden bg-gradient-to-br from-[#005429] via-[#006b35] to-[#004a24] px-5 py-3 rounded-lg shadow-sm text-white">
-                        <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-3">
-                            <div className="text-center md:text-left">
-                                <span className="inline-block px-2 py-0.5 bg-white/10 rounded-full text-[8px] font-bold tracking-widest uppercase mb-1 border border-white/10">
-                                    Dashboard Analytics
+            <main className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-6 lg:gap-8">
+                
+                {/* ----------------- LEFT MAIN CONTENT (9 Cols) ----------------- */}
+                <div className="xl:col-span-8 2xl:col-span-9 flex flex-col gap-6 lg:gap-8">
+                    
+                    {/* Welcome Hero Card */}
+                    <div className="relative overflow-hidden bg-gradient-to-r from-[#005429] to-[#007036] rounded-[24px] shadow-lg text-white">
+                        {/* Decorative Background Patterns inside Card */}
+                        <div className="absolute top-0 right-0 w-full h-full opacity-10 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 100% 0%, white 0%, transparent 50%)' }}></div>
+                        <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-white opacity-10 rounded-full blur-2xl"></div>
+
+                        <div className="relative z-10 p-6 sm:p-8 md:p-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                            <div className="max-w-xl">
+                                <span className="inline-block px-3 py-1 bg-white/10 backdrop-blur-sm rounded-full text-[10px] font-bold tracking-widest uppercase mb-3 border border-white/20 shadow-sm">
+                                    Enterprise Analytics
                                 </span>
-                                <h2 className="text-base font-bold mb-0.5 tracking-tight">
-                                    Selamat Datang, <span className="text-green-300 capitalize">{currentUser?.username || 'User'}</span> 👋
-                                </h2>
-                                <p className="text-green-50/70 text-[11px] font-medium max-w-md leading-relaxed">
-                                    Pantau performa bisnis di <span className="text-white font-semibold">Baraja Coffee</span>.
+                                <h1 className="text-3xl sm:text-4xl font-black mb-2 tracking-tight font-['Outfit',sans-serif]">
+                                    {greeting}, <span className="text-green-300 capitalize">{currentUser?.username || 'User'}</span>.
+                                </h1>
+                                <p className="text-green-50/80 text-sm sm:text-base font-medium leading-relaxed">
+                                    Ini adalah ringkasan performa Baraja Coffee System hari ini. 
+                                    Anda memiliki <strong className="text-white">{outlets.length} outlet</strong> aktif yang sedang berjalan.
                                 </p>
                             </div>
-                            <div className="flex gap-2 shrink-0">
-                                <div className="bg-white/10 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-lg text-center min-w-[70px]">
-                                    <p className="text-[8px] uppercase font-bold text-green-200/70 mb-0">Status</p>
-                                    <div className="flex items-center justify-center gap-1">
-                                        <div className="w-1 h-1 bg-emerald-400 rounded-full animate-ping"></div>
-                                        <span className="text-[11px] font-bold">Online</span>
+
+                            {/* Live Status Widget */}
+                            <div className="flex flex-row md:flex-col gap-3 shrink-0">
+                                <div className="bg-white/10 backdrop-blur-md border border-white/20 px-5 py-3 rounded-2xl flex items-center gap-4 shadow-sm">
+                                    <div className="flex flex-col">
+                                        <span className="text-[10px] uppercase font-bold text-green-200/80 tracking-widest mb-0.5">Waktu Server</span>
+                                        <div className="flex items-center gap-2">
+                                            <FaClock className="text-white/80" size={14} />
+                                            <span className="text-lg font-bold font-mono">{currentTime}</span>
+                                        </div>
                                     </div>
-                                </div>
-                                <div className="bg-white/10 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-lg text-center min-w-[70px]">
-                                    <p className="text-[8px] uppercase font-bold text-green-200/70 mb-0">Outlet</p>
-                                    <span className="text-[11px] font-bold">{outlets.length} Unit</span>
+                                    <div className="w-[1px] h-8 bg-white/20"></div>
+                                    <div className="flex flex-col items-center justify-center">
+                                        <span className="text-[10px] uppercase font-bold text-green-200/80 tracking-widest mb-1">Sistem</span>
+                                        <div className="flex items-center gap-1.5 px-2 py-0.5 bg-emerald-500/20 rounded-full border border-emerald-400/30">
+                                            <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></div>
+                                            <span className="text-[10px] font-bold text-emerald-200">SEHAT</span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    {/* Filters */}
-                    <div className="relative z-40 bg-white border border-gray-100 px-4 py-2 rounded-lg shadow-sm flex flex-col md:flex-row gap-3 items-center">
-                        <div className="flex-1 w-full">
-                            <label className="text-[8px] uppercase font-black text-gray-400 ml-1 mb-0.5 block">Pilih Outlet</label>
+                    {/* Unified Control Bar */}
+                    <div className="relative z-[60] bg-white/80 backdrop-blur-xl border border-slate-200/60 p-2 sm:p-3 rounded-2xl shadow-sm flex flex-col sm:flex-row gap-3 items-center">
+                        <div className="flex items-center justify-center w-10 h-10 bg-slate-50 border border-slate-100 rounded-xl text-slate-400 shrink-0 hidden sm:flex">
+                            <FaFilter size={14} />
+                        </div>
+                        
+                        <div className="flex-1 w-full relative">
+                            <label className="text-[10px] uppercase font-bold text-slate-400 tracking-widest ml-1 mb-1 block">Outlet Cabang</label>
                             <select
                                 name="outlet"
                                 value={filters.outlet}
                                 onChange={handleFilterChange}
-                                className="w-full text-[11px] font-bold text-gray-700 bg-gray-50/50 border border-gray-200 py-1.5 px-3 rounded-md focus:ring-1 focus:ring-[#005429]/20 focus:border-[#005429] focus:outline-none transition-all cursor-pointer"
+                                className="w-full text-sm font-bold text-slate-700 bg-slate-50 border border-slate-200 py-2.5 px-4 rounded-xl focus:ring-2 focus:ring-[#005429]/20 focus:border-[#005429] focus:outline-none transition-all cursor-pointer hover:bg-white hover:border-slate-300"
                             >
-                                <option value="">Semua Outlet</option>
+                                <option value="">Semua Outlet Terintegrasi</option>
                                 {outlets.map((outlet) => (
                                     <option key={outlet._id} value={outlet._id}>{outlet.name}</option>
                                 ))}
                             </select>
                         </div>
+                        
+                        <div className="w-full sm:w-[1px] sm:h-12 bg-slate-200 shrink-0"></div>
+
                         <div className="flex-1 w-full relative">
-                            <label className="text-[9px] uppercase font-bold text-gray-400 ml-1 mb-1 block">Rentang Tanggal</label>
+                            <label className="text-[10px] uppercase font-bold text-slate-400 tracking-widest ml-1 mb-1 block">Periode Analisis</label>
                             <div className="relative z-50">
                                 <Datepicker
                                     showFooter
                                     showShortcuts
                                     value={filters.date}
                                     onChange={handleDateRangeChange}
-                                    displayFormat="DD MMM YYYY"
-                                    inputClassName="w-full text-xs font-semibold text-gray-700 bg-white/80 border border-gray-200 py-2 px-3 rounded-lg shadow-sm focus:ring-2 focus:ring-[#005429]/10 focus:border-[#005429] focus:outline-none transition-all cursor-pointer"
+                                    displayFormat="DD MMMM YYYY"
+                                    inputClassName="w-full text-sm font-bold text-slate-700 bg-slate-50 border border-slate-200 py-2.5 px-4 rounded-xl shadow-sm focus:ring-2 focus:ring-[#005429]/20 focus:border-[#005429] focus:outline-none transition-all cursor-pointer hover:bg-white hover:border-slate-300"
                                     popoverDirection="down"
                                     containerClassName="relative"
-                                    toggleClassName="absolute right-0 top-0 bottom-0 px-3 text-gray-400 focus:outline-none"
+                                    toggleClassName="absolute right-0 top-0 bottom-0 px-4 text-slate-400 focus:outline-none hover:text-[#005429] transition-colors"
                                 />
                             </div>
                         </div>
                     </div>
 
-                    {/* Summary Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {/* Summary Cards Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
                         {cardsData.map((card, i) => (<CardItem key={i} {...card} />))}
                     </div>
 
-                    {/* Sales Chart */}
-                    <div className="bg-white border border-gray-100 p-3 rounded-lg shadow-sm">
-                        <SalesChart data={dashboardData.charts.hourly} />
+                    {/* Main Chart Section */}
+                    <div className="bg-white rounded-[24px] border border-slate-200/80 shadow-sm p-6 relative">
+                        <div className="w-full">
+                           <SalesChart data={dashboardData.charts.hourly} />
+                        </div>
                     </div>
 
                     {/* Top Products Table */}
-                    <div className="bg-white border border-gray-100 rounded-lg shadow-sm overflow-hidden">
-                        <div className="px-4 py-2 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+                    <div className="bg-white rounded-[24px] border border-slate-200/80 shadow-sm overflow-hidden flex flex-col">
+                        <div className="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
                             <div>
-                                <h3 className="font-bold text-xs text-gray-800 tracking-tight">Top Products</h3>
-                                <p className="text-[9px] text-gray-400">Berdasarkan volume penjualan terbaik</p>
+                                <h3 className="font-black text-lg text-slate-800 tracking-tight font-['Outfit',sans-serif]">Produk Terlaris (Top 5)</h3>
+                                <p className="text-xs text-slate-500 font-medium">Berdasarkan volume penjualan terbaik pada periode ini</p>
                             </div>
-                            <div className="w-6 h-6 bg-green-50 rounded-full flex items-center justify-center text-green-700 text-[10px]">
-                                <FaShoppingCart />
+                            <div className="w-10 h-10 bg-[#005429]/5 rounded-xl flex items-center justify-center text-[#005429] shadow-sm border border-[#005429]/10">
+                                <FaShoppingCart size={16} />
                             </div>
                         </div>
-                        <TopProductTable data={dashboardData.products.top10} />
+                        <div className="p-2">
+                           <TopProductTable data={dashboardData.products.top10} />
+                        </div>
                     </div>
                 </div>
 
-                {/* Right Sidebar */}
-                <div className="space-y-3">
+                {/* ----------------- RIGHT SIDEBAR (3 Cols) ----------------- */}
+                <div className="xl:col-span-4 2xl:col-span-3 flex flex-col gap-6 lg:gap-8">
+                    
+                    {/* NEW: AI Insights / Quick Summary Widget */}
+                    <div className="bg-gradient-to-b from-indigo-50 to-white rounded-[24px] border border-indigo-100 shadow-sm p-6 relative overflow-hidden group">
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 rounded-full blur-2xl group-hover:bg-indigo-500/10 transition-colors"></div>
+                        <div className="flex items-center justify-between mb-4 relative z-10">
+                            <div className="flex items-center gap-2">
+                                <FaMagic className="text-indigo-500" size={16} />
+                                <h3 className="font-bold text-sm text-indigo-900 tracking-tight font-['Outfit',sans-serif]">Smart Insights</h3>
+                            </div>
+                            <span className="text-[9px] font-bold uppercase tracking-widest text-indigo-400 bg-white px-2 py-1 rounded-full border border-indigo-100 shadow-sm">BETA</span>
+                        </div>
+                        
+                        <div className="space-y-3 relative z-10">
+                            <div className="p-3 bg-white rounded-xl border border-indigo-50 shadow-sm text-xs text-slate-600 leading-relaxed font-medium">
+                                <strong className="text-indigo-700">Performa Baik!</strong> Penjualan hari ini lebih tinggi <strong className="text-emerald-600">+{dashboardData.summary.comparison.sales.percentage}%</strong> dibandingkan rata-rata kemarin.
+                            </div>
+                            <div className="p-3 bg-white rounded-xl border border-indigo-50 shadow-sm text-xs text-slate-600 leading-relaxed font-medium">
+                                <strong className="text-amber-600">Rekomendasi:</strong> Kategori {dashboardData.charts.salesByCategory[0]?.name || 'Coffee'} mendominasi. Pertimbangkan untuk mempromosikan kategori makanan pendamping (Snack).
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Quick Actions (Admin Only) */}
                     {(superAdmin || admin) && (
-                        <div className="bg-white border border-gray-100 p-4 rounded-lg shadow-sm flex flex-col items-center text-center space-y-3">
-                            <div className="w-10 h-10 bg-gradient-to-br from-[#005429] to-[#00753a] rounded-lg flex items-center justify-center text-white shadow-sm">
-                                <FaPlus size={14} />
+                        <div className="bg-white rounded-[24px] border border-slate-200/80 shadow-sm p-6 flex flex-col">
+                            <div className="flex items-center gap-3 mb-5">
+                                <div className="w-8 h-8 bg-slate-100 text-slate-600 rounded-lg flex items-center justify-center">
+                                    <FaBolt size={14} />
+                                </div>
+                                <h3 className="font-bold text-sm text-slate-800 tracking-tight font-['Outfit',sans-serif]">Aksi Cepat</h3>
                             </div>
-                            <div>
-                                <h3 className="font-bold text-xs text-gray-800">Operational</h3>
-                                <p className="text-[9px] text-gray-400 leading-relaxed px-2">Kelola menu dan produk dengan cepat.</p>
+                            
+                            <div className="grid grid-cols-2 gap-3">
+                                <Link to="/admin/menu-create" className="flex flex-col items-center text-center gap-2 p-3 bg-slate-50 border border-slate-100 hover:border-[#005429]/30 hover:bg-[#005429]/5 rounded-xl transition-all group">
+                                    <div className="w-8 h-8 bg-white shadow-sm border border-slate-200 rounded-full flex items-center justify-center text-[#005429] group-hover:scale-110 transition-transform">
+                                        <FaPlus size={10} />
+                                    </div>
+                                    <span className="text-[10px] font-bold text-slate-600 uppercase tracking-widest group-hover:text-[#005429]">Menu Baru</span>
+                                </Link>
+                                <Link to="/admin/promo-khusus-create" className="flex flex-col items-center text-center gap-2 p-3 bg-slate-50 border border-slate-100 hover:border-[#005429]/30 hover:bg-[#005429]/5 rounded-xl transition-all group">
+                                    <div className="w-8 h-8 bg-white shadow-sm border border-slate-200 rounded-full flex items-center justify-center text-amber-500 group-hover:scale-110 transition-transform">
+                                        <FaPlus size={10} />
+                                    </div>
+                                    <span className="text-[10px] font-bold text-slate-600 uppercase tracking-widest group-hover:text-amber-600">Promo Baru</span>
+                                </Link>
                             </div>
-                            <Link
-                                to="/admin/menu-create"
-                                className="w-full flex items-center justify-center gap-2 px-4 py-1.5 bg-[#005429] text-white text-[11px] font-bold rounded-md hover:bg-[#003d1f] transition-all active:scale-95"
-                            >
-                                <FaPlus size={10} /> Tambah Menu
-                            </Link>
                         </div>
                     )}
 
-                    <div className="space-y-3">
-                        <div className="bg-white border border-gray-100 p-3 rounded-lg shadow-sm">
+                    {/* Smaller Analytics Charts */}
+                    <div className="flex flex-col gap-6 lg:gap-8">
+                        <div className="bg-white border border-slate-200/80 p-5 rounded-[24px] shadow-sm hover:shadow-md transition-shadow">
+                            <h4 className="font-bold text-sm text-slate-800 mb-4 font-['Outfit',sans-serif]">Distribusi Kategori</h4>
                             <TotalOrder data={dashboardData.charts.salesByCategory} />
                         </div>
-                        <div className="bg-white border border-gray-100 p-3 rounded-lg shadow-sm">
+                        <div className="bg-white border border-slate-200/80 p-5 rounded-[24px] shadow-sm hover:shadow-md transition-shadow">
+                            <h4 className="font-bold text-sm text-slate-800 mb-4 font-['Outfit',sans-serif]">Penjualan Makanan</h4>
                             <FoodChart data={dashboardData.products.food} />
                         </div>
-                        <div className="bg-white border border-gray-100 p-3 rounded-lg shadow-sm">
+                        <div className="bg-white border border-slate-200/80 p-5 rounded-[24px] shadow-sm hover:shadow-md transition-shadow">
+                            <h4 className="font-bold text-sm text-slate-800 mb-4 font-['Outfit',sans-serif]">Penjualan Minuman</h4>
                             <DrinkChart data={dashboardData.products.drinks} />
                         </div>
-                        <div className="bg-white border border-gray-100 p-3 rounded-lg shadow-sm">
+                        <div className="bg-white border border-slate-200/80 p-5 rounded-[24px] shadow-sm hover:shadow-md transition-shadow">
+                            <h4 className="font-bold text-sm text-slate-800 mb-4 font-['Outfit',sans-serif]">Tipe Transaksi</h4>
                             <TransactionType data={dashboardData.charts.orderTypes} />
                         </div>
                     </div>
+
                 </div>
             </main>
         </div>

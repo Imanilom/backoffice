@@ -9,46 +9,57 @@ const Menu = () => {
     const customStyles = {
         control: (provided, state) => ({
             ...provided,
-            backgroundColor: 'rgba(255, 255, 255, 0.5)',
-            borderColor: 'rgba(255, 255, 255, 0.5)',
-            minHeight: '40px',
-            fontSize: '14px',
-            color: '#005429',
-            boxShadow: state.isFocused ? '0 0 0 2px #005429' : '0 1px 3px rgba(0,0,0,0.1)',
-            borderRadius: '0.5rem',
+            backgroundColor: '#f8fafc',
+            borderColor: state.isFocused ? '#005429' : '#e2e8f0',
+            minHeight: '42px',
+            fontSize: '13px',
+            fontWeight: '700',
+            color: '#1e293b',
+            boxShadow: state.isFocused ? '0 0 0 1px #005429' : 'none',
+            borderRadius: '0.75rem',
+            padding: '2px',
             '&:hover': {
                 borderColor: '#005429',
+                backgroundColor: '#ffffff',
             },
         }),
         singleValue: (provided) => ({
             ...provided,
-            color: '#005429',
-            fontWeight: '600',
+            color: '#1e293b',
+            fontWeight: '700',
         }),
         input: (provided) => ({
             ...provided,
-            color: '#005429',
+            color: '#1e293b',
         }),
         placeholder: (provided) => ({
             ...provided,
-            color: '#6b7280',
-            fontSize: '14px',
+            color: '#94a3b8',
+            fontSize: '12px',
+            fontWeight: '800',
+            textTransform: 'uppercase',
+            letterSpacing: '0.05em',
         }),
         menu: (provided) => ({
             ...provided,
             backgroundColor: 'rgba(255, 255, 255, 0.95)',
-            backdropFilter: 'blur(10px)',
-            border: '1px solid rgba(255, 255, 255, 0.5)',
-            borderRadius: '0.5rem',
-            boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+            backdropFilter: 'blur(16px)',
+            border: '1px solid #e2e8f0',
+            borderRadius: '1rem',
+            boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
             zIndex: 9999,
+            overflow: 'hidden',
+            padding: '4px',
         }),
         option: (provided, state) => ({
             ...provided,
-            fontSize: '14px',
-            color: state.isSelected ? 'white' : '#005429',
-            backgroundColor: state.isSelected ? '#005429' : state.isFocused ? 'rgba(0, 84, 41, 0.1)' : 'transparent',
+            fontSize: '13px',
+            fontWeight: '600',
+            color: state.isSelected ? 'white' : '#334155',
+            backgroundColor: state.isSelected ? '#005429' : state.isFocused ? '#f1f5f9' : 'transparent',
+            borderRadius: '0.5rem',
             cursor: 'pointer',
+            margin: '2px 0',
         }),
     };
 
@@ -279,8 +290,8 @@ const Menu = () => {
 
             <div className="flex justify-between items-center mb-6">
                 <div className="flex flex-col">
-                    <h1 className="text-2xl font-bold text-[#005429]">Daftar Menu</h1>
-                    <p className="text-sm text-gray-500">Kelola informasi produk dan harga</p>
+                    <h1 className="text-2xl font-black text-slate-800 tracking-tight font-['Outfit',sans-serif]">Daftar Menu</h1>
+                    <p className="text-sm font-medium text-slate-500 mt-1">Kelola informasi produk dan harga</p>
                 </div>
                 <div className="flex items-center gap-3">
                     <Link

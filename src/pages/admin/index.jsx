@@ -84,23 +84,23 @@ const AdminDashboard = () => {
         `}
       </style>
 
-      <div className="flex bg-[#f3f4f6]">
+      <div className="flex bg-[#F8FAFC]">
         {/* Toggle Button for Mobile/Desktop */}
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className={`fixed top-4 z-[60] bg-white/90 backdrop-blur text-primary p-1 rounded-full shadow-lg transition-all duration-300 border border-gray-200 hover:bg-primary hover:text-white
+          className={`fixed top-4 z-[60] bg-white/90 backdrop-blur text-[#005429] p-1.5 rounded-full shadow-md transition-all duration-300 border border-slate-200 hover:bg-[#005429] hover:text-white
             ${isSidebarOpen ? "left-[13.5rem]" : "left-4"}`}
         >
-          {isSidebarOpen ? <FaChevronLeft /> : <FaChevronRight />}
+          {isSidebarOpen ? <FaChevronLeft className="text-sm" /> : <FaChevronRight className="text-sm" />}
         </button>
         <Sidebar isSidebarOpen={isSidebarOpen} />
 
         <div
-          className={`relative w-full h-screen overflow-y-auto overflow-x-hidden transition-all duration-300 bg-[#f3f4f6]
+          className={`relative w-full h-screen overflow-y-auto overflow-x-hidden transition-all duration-300 bg-[#F8FAFC] font-["Inter",sans-serif] selection:bg-[#005429] selection:text-white
             ${isSidebarOpen ? "lg:ml-56" : "ml-0"}`}
         >
           <Header />
-          <div className="p-4">
+          <div className="p-4 sm:p-6 lg:p-8 pt-0 lg:pt-0 max-w-[1600px] mx-auto">
             <Outlet context={{ isSidebarOpen }} />
           </div>
         </div>

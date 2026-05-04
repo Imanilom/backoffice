@@ -169,16 +169,7 @@ const EditCustomer = () => {
 
             // console.log("📤 Data being sent:", dataToSend); // Debug log
 
-            const response = await axios.put(
-                `/api/user/update/${id}`,
-                dataToSend,
-                {
-                    headers: {
-                        Authorization: `Bearer ${currentUser?.token}`,
-                        'Content-Type': 'application/json' // Tambahkan ini
-                    }
-                }
-            );
+            const response = await axios.put(`/api/user/update/${id}`, dataToSend);
 
             // console.log("✅ Customer updated:", response.data);
             alert("Pelanggan berhasil diperbarui!");
