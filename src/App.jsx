@@ -29,6 +29,7 @@ const CategoryIndex = lazy(() => import("./pages/menu/category/index"));
 const AssignMenuItemToCategory = lazy(() => import("./pages/menu/category/assignmenu"));
 const DeviceMenuManager = lazy(() => import("./pages/menuondevice"));
 const ReceiptMenu = lazy(() => import("./pages/menu/receipt"));
+const RecipeMixes = lazy(() => import("./pages/menu/receipt/mixes"));
 
 // Storage & Inventory
 const Storagemanagement = lazy(() => import("./pages/storage/index"));
@@ -39,6 +40,7 @@ const OutStockManagement = lazy(() => import("./pages/inventory/out_stock"));
 const CreateOutStock = lazy(() => import("./pages/inventory/out_stock/create"));
 const StockCardManagement = lazy(() => import("./pages/inventory/stockcard"));
 const ReceivingIntegration = lazy(() => import("./pages/inventory/receivingIntegration"));
+const PrepTracking = lazy(() => import("./pages/inventory/prepTracking"));
 const ProductionStockManagement = lazy(() => import("./pages/inventory/production_stock"));
 const StockOpnameManagement = lazy(() => import("./pages/inventory/stock_opname"));
 const CreateStokOpname = lazy(() => import("./pages/inventory/stock_opname/create"));
@@ -206,6 +208,7 @@ export default function App() {
                   <Route path="restaurant-analytics" element={<AnalyticsDashboard />} />
                   <Route path="example" element={<Example />} />
                   <Route path="menu-receipt/:id" element={<ReceiptMenu />} />
+                  <Route path="menu-recipe-mixes" element={<RecipeMixes />} />
                   <Route path="menu" element={<Menumanagement />} />
                   <Route path="menu-create" element={<Menucreate />} />
                   <Route path="menu-update/:id" element={<MenuUpdate />} />
@@ -288,6 +291,7 @@ export default function App() {
 
                   {/* Inventory */}
                   <Route path="inventory/receiving" element={<ReceivingIntegration />} />
+                  <Route path="inventory/prep-tracking" element={<PrepTracking />} />
                   <Route path="inventory/stockcard" element={<StockCardManagement />} />
                   <Route path="inventory/in" element={<CurrentStockManagement />} />
                   <Route path="inventory/cardoutlet" element={<OutletCardManagement />} />
